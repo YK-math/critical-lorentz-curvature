@@ -62,7 +62,8 @@ status:
 automation:
   methods:
     - method: agent
-      tool_setup: "AI-generated informal notes with the theorems for general j; the name of the AI system is not recorded in them"
+      models: ["GPT-6.3 Astra"]
+      tool_setup: "Informal notes with the theorems and a proof for general j"
     - method: agent
       models: ["Claude Opus 5.6"]
       framework: "Claude Code"
