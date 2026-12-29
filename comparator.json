@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CriticalCurvature.criticalStability",
+    "CriticalCurvature.criticalStability_ratio",
+    "CriticalCurvature.uniqueness",
+    "CriticalCurvature.uniqueness_ratio"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

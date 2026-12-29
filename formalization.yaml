@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Critical Lorentz stability for the L_p Christoffel problem near constant data"
+  description: >-
+    For positive C^2 support functions h on the unit sphere of dimension m at least 3 let g = h^β (Δh + m h)/m with
+    0 < β < 1. If the data of two such functions are close to 1 in the critical Lorentz quasinorm L^(m/2,1), then the
+    maximum of |h1 - h2| is bounded by a constant times the quasinorm of g1 - g2. For β at most 1 - 2/m no symmetry is
+    assumed; for all β in (0,1) this holds among bodies with a common bound on h(-u)/h(u). Such data have at most one
+    solution.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.MG, math.AP]
+  msc2020: [52A20, 52A39, 35J60, 35B35]
+
+sources:
+  - title: "Critical Lorentz stability for the L_p Christoffel problem near constant data (this formalization)"
+    type: original-proof
+    relationship: other
+    note: >-
+      The result has not been presented elsewhere. The informal proof for j = 1 was found with the AI system
+      Claude Opus 5.6 together with the formalization. An unpublished, unrefereed manuscript of the maintainer contains
+      it as a section.
+  - title: "Informal AI-generated notes on critical Lorentz estimates for the L_p Christoffel-Minkowski problem (unpublished)"
+    type: other
+    relationship: background
+    note: >-
+      The notes state the theorems for all elementary symmetric functions S_j with 2j < m and contain a different proof,
+      which uses results on Hessian equations. The case j at least 2 is not formalized here.
+  - title: "A note on the L_p-Brunn-Minkowski inequality for intrinsic volumes and the L_p-Christoffel-Minkowski problem"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/2411.17896"
+    note: >-
+      K. Patsalos and C. Saroglou, version 4. Theorem 1.4 gives existence and uniqueness of even solutions for even data
+      close to 1 in a Hölder norm.
+  - title: "Uniqueness of solutions to L_p-Christoffel-Minkowski problem for p<1"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/1905.11043"
+    note: >-
+      L. Chen, J. Funct. Anal. 279 (2020). Uniqueness for constant data. The rigidity step of the formalization uses an
+      auxiliary function of the same type.
+
+status:
+  scope: >-
+    Both stability theorems and both uniqueness statements are proved for j = 1 on every real inner product space of
+    finite dimension at least 4, without assuming results from the literature. The corresponding statements for
+    j at least 2 are only definitions (StatementA, StatementB) and are not proved. Existence of solutions is not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "AI-generated informal notes with the theorems for general j; the name of the AI system is not recorded in them"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Informal proof for j = 1; Lean definitions, statements, and proofs; literature check; preparation of the
+        Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems at the request
+    of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    A support function h on the sphere is represented by its one-homogeneous extension F, assumed convex, positive and C^2
+    outside the origin. The trace of the Hessian plus h times the metric is expressed by the Euclidean Laplacian of F on
+    the unit sphere. The surface measure is Measure.toSphere of the volume. The functional N takes values in the extended
+    nonnegative reals.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorems. No human expert has reviewed the work, and it
+    has not been peer reviewed.
+
+alignment:
+  namespace: CriticalCurvature
+  statements:
+    - source: "Theorem A (j = 1): stability for exponents in a compact subset of (0, 1 - 2/m], no symmetry"
+      lean: "CriticalCurvature.criticalStability"
+      module: Solution
+      status: proved
+    - source: "Theorem B (j = 1): stability for exponents in a compact subset of (0, 1), fixed reflection ratio"
+      lean: "CriticalCurvature.criticalStability_ratio"
+      module: Solution
+      status: proved
+    - source: "Uniqueness for equal data in the setting of Theorem A (j = 1)"
+      lean: "CriticalCurvature.uniqueness"
+      module: Solution
+      status: proved
+    - source: "Uniqueness for equal data in the setting of Theorem B (j = 1)"
+      lean: "CriticalCurvature.uniqueness_ratio"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
